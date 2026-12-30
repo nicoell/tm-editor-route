@@ -12,6 +12,7 @@ namespace Route
 		{
 			SetupEvents();
 			if (ar.Data.GetType() != Json::Type::Object) { throw("Json Archive is not an Object."); }
+			if (ar.HasKey('respawnCount')) { RespawnCount = ar.Get('respawnCount'); }
 
 			{
 				// Load Samples
@@ -80,6 +81,8 @@ namespace Route
 		FArchive@ SaveArchive()
 		{
 			FArchive ar(Json::Object());
+			FArchive arRespawnCount(RespawnCount);
+			ar.Set('respawnCount', arRespawnCount);
 			// Save Samples
 			{
 				FArchive arSamples(Json::Array());
@@ -129,10 +132,12 @@ namespace Route
 		// Stats
 		uint32 MaxMagnitudeIndex;
 		uint32 MaxAltitudeIndex;
+		uint32 RespawnCount = 0;
 
 		// ---------------------------------------------------------------
 		// Functions
 		// ---------------------------------------------------------------
+		uint32 GetRespawnCount() const { return RespawnCount; }
 		int32 GetDuration() const {	return GetMaxTime() - GetMinTime(); }
 		int32 GetMinTime() const 
 		{
