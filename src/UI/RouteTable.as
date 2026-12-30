@@ -164,7 +164,7 @@ namespace EditorRouteUI
 						int32 _sv = 0;
 						_sv += PushStyleVarForced(UI::StyleVar::ItemSpacing, UI::GetStyleVarVec2(UI::StyleVar::ItemSpacing) / 2.);
 						
-						const int32 numButtons = 3;
+						const int32 numButtons = 4;
 						vec2 buttonSize = buttonRowSize;
 						{
 							buttonSize.x = buttonRowSize.x - UI::GetStyleVarVec2(UI::StyleVar::ItemSpacing).x * (numButtons - 1);
@@ -197,6 +197,12 @@ namespace EditorRouteUI
 							}
 						}
 						RUtils::AddTooltipText("Invert Selection");
+						UI::SameLine();
+						if (UI::Button(Icons::Filter + "##Filter", buttonSize))
+						{
+							RouteFilter::HideFilteredRoutes();
+						}
+						RUtils::AddTooltipText("Filter Routes");
 
 						PopStyleVar(_sv);
 					}
@@ -227,6 +233,7 @@ namespace EditorRouteUI
 				UI::BeginTabBar("DetailsTabCategoryv2", UI::TabBarFlags::FittingPolicyScroll | UI::TabBarFlags::NoCloseWithMiddleMouseButton);
 				{
 					TabGeneral::Draw();
+					TabFilter::Draw();
 					TabIO::Draw();
 					TabSettings::Draw();
 					UI::EndTabBar();

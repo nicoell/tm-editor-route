@@ -2,6 +2,9 @@
 
 namespace GameState
 {
+	bool bHasActiveRun = false;
+	uint32 RespawnCounterBaseline = 0;
+
 	void OnEditorEnter()
 	{
 		RUtils::DebugTrace("OnEditorEnter");
@@ -28,18 +31,40 @@ namespace GameState
 	{
 		RUtils::DebugTrace("OnPlayInEditorLeave");
 		InitRuntime();
+		if (Setting_Filter_FilterTrailsAfterPlay)
+		{
+			RouteFilter::HideFilteredRoutes();
+		}
+		if (Setting_Filter_DeleteFilteredTrailsAfterPlay)
+		{
+			RouteFilter::DeleteFilteredRoutes();
+		}
+		bHasActiveRun = false;
 	}
 
 	void OnStartRun()
 	{
 		RUtils::DebugTrace("OnStartRun");
+		GameState::ResetRespawnCounter();
+		RespawnCounterBaseline = GameState::State::NumRespawns;
 		RouteContainer::AdvanceRoute();
+		bHasActiveRun = true;
 	}
 
 	void OnRetireRun()
 	{
+		if (!bHasActiveRun) { return; }
+		bHasActiveRun = false;
 		RUtils::DebugTrace("OnRetireRun");
 		GameState::ResetRespawnCounter();
+		if (RouteContainer::HasRoutes())
+		{
+			auto route = RouteContainer::GetCurrentRoute();
+			const uint32 currentRespawns = GameState::State::NumRespawns;
+			route.RespawnCount = currentRespawns >= RespawnCounterBaseline
+				? currentRespawns - RespawnCounterBaseline
+				: 0;
+		}
 	}
 
 	void OnFinishRun()

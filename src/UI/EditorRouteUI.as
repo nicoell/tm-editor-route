@@ -93,6 +93,7 @@ namespace EditorRouteUI
 							// BeginTabBar doesn't return bool for whatever reason?
 							UI::BeginTabBar("NoRoutesTabCategory", UI::TabBarFlags::FittingPolicyScroll | UI::TabBarFlags::NoCloseWithMiddleMouseButton);
 							{
+								TabFilter::Draw();
 								TabIO::Draw();
 								TabSettings::Draw();
 								UI::EndTabBar();

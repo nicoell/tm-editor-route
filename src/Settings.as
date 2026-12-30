@@ -246,3 +246,6 @@ DEFINE_SETTING("Interface", "Disable unreadable detail colors", "Disables colori
 DEFINE_SETTING("Blender Integration", "POST URL", "The full URL (including port) that the Editor Route will be POSTed to.", string, Setting_UploadEditorRouteURL, "http://localhost:42069/trails")
 
 DEFINE_SETTING("Experimental", "Enable 3D-Lines", "(Requires Editor++ Plugin) Render Lines as 3D-Lines in the World with depth-testing. Does not support different Line Widths and detailed Line Colors.", bool, Setting_Enable3DLines, false)
+
+DEFINE_SETTING("Filter", "Hide filtered trails after Play", "Hide filtered trails when exiting Test Mode / Track Validation.", bool, Setting_Filter_FilterTrailsAfterPlay, true)
+DEFINE_SETTING("Filter", "Delete filtered trails after Play", "Delete filtered trails when exiting Test Mode / Track Validation.", bool, Setting_Filter_DeleteFilteredTrailsAfterPlay, false)
